@@ -78,17 +78,20 @@ function is_page( $slug = '' ) {
 }
 
 function wp_head() {
-    $base  = $GLOBALS['preview_base_path'];
-    $title = esc_html( $GLOBALS['preview_current_title'] );
+    $base    = $GLOBALS['preview_base_path'];
+    $title   = esc_html( $GLOBALS['preview_current_title'] );
+    $css_ver = file_exists( __DIR__ . '/assets/css/main.css' ) ? filemtime( __DIR__ . '/assets/css/main.css' ) : time();
+    $sty_ver = file_exists( __DIR__ . '/style.css' ) ? filemtime( __DIR__ . '/style.css' ) : time();
     echo "<title>{$title}</title>\n";
     echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">' . "\n";
-    echo '<link rel="stylesheet" href="' . esc_url( $base . '/assets/css/main.css' ) . '">' . "\n";
-    echo '<link rel="stylesheet" href="' . esc_url( $base . '/style.css' ) . '">' . "\n";
+    echo '<link rel="stylesheet" href="' . esc_url( $base . '/assets/css/main.css?v=' . $css_ver ) . '">' . "\n";
+    echo '<link rel="stylesheet" href="' . esc_url( $base . '/style.css?v=' . $sty_ver ) . '">' . "\n";
 }
 
 function wp_footer() {
-    $base = $GLOBALS['preview_base_path'];
-    echo '<script src="' . esc_url( $base . '/assets/js/main.js' ) . '"></script>' . "\n";
+    $base   = $GLOBALS['preview_base_path'];
+    $js_ver = file_exists( __DIR__ . '/assets/js/main.js' ) ? filemtime( __DIR__ . '/assets/js/main.js' ) : time();
+    echo '<script src="' . esc_url( $base . '/assets/js/main.js?v=' . $js_ver ) . '"></script>' . "\n";
 }
 
 function get_header() {
