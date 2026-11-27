@@ -2696,10 +2696,11 @@ html, body {
     
     .about-page-grid, .contact-page-grid, .about-preview-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 44px;
     }
     .about-preview-text .section-title, .about-page-text .section-title { text-align: center; }
-    .about-preview-text .section-divider { margin-left: auto; margin-right: auto; }
+    .about-preview-text .section-divider,
+    .about-page-text .section-divider { margin: 14px auto 24px !important; }
     .about-preview-text, .about-page-text { text-align: center; }
     .about-mini-badges, .about-qual-grid { justify-content: center; }
     
@@ -2833,7 +2834,27 @@ html, body {
     .about-page-grid,
     .about-preview-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
     }
+    .about-page-grid, .contact-page-grid, .about-preview-grid {
+        gap: 44px;
+    }
+    .home-services-strip,
+    .home-about-preview,
+    .home-packages-preview,
+    .treatments-page-section,
+    .about-page-section,
+    .about-values-section,
+    .gallery-page-section,
+    .faq-page-section,
+    .contact-page-section,
+    .policies-page-section {
+        padding: 52px 0;
+    }
+    .section-header-centered { margin-bottom: 34px; }
+    .contact-policies-box { margin-top: 28px; }
+    .gallery-cta-box, .faq-contact-card, .qr-connect-section { margin-top: 44px; }
+    .vc-list { text-align: left; }
     .package-card.featured-package { transform: none; }
     .form-row-2 { grid-template-columns: 1fr; }
     
