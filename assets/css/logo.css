@@ -1,0 +1,23 @@
+
+/* ═══════════════════════════════════
+   SVG LOGO STYLES
+═══════════════════════════════════ */
+.svg-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.svg-logo-link:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+.site-svg-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+    /* Optional: match pink background of logo to blend or pop */
+    filter: drop-shadow(0 2px 8px rgba(194, 24, 91, 0.2));
+}

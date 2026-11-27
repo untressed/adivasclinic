@@ -1,0 +1,17 @@
+/*
+Theme Name: Adiva's Clinic
+Theme URI: https://adivasclinic.com/
+Author: Adiva's Clinic
+Author URI: https://adivasclinic.com/
+Description: Bespoke pink Barbie World Studio aesthetic WordPress theme designed for Adiva's Clinic in Windsor, Berkshire. Multi-page clinical architecture with candy-pink gradients, Montserrat & Dancing Script typography, 40px responsive gutters, and conversion-optimized consultation workflows.
+Version: 1.2.0
+Tested up to: 6.7
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: adivasclinic
+Tags: aesthetics, clinic, beauty, pink, custom-colors, custom-logo, custom-menu, featured-images, full-width-template, responsive-layout
+*/
+
+/* Core theme styles are modularly enqueued from assets/css/main.css */

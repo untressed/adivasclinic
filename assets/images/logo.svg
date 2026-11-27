@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Adiva's Clinic Logo">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF69B4"/>
+      <stop offset="100%" stop-color="#E91E8C"/>
+    </radialGradient>
+    <radialGradient id="skinGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#F5C5A3"/>
+      <stop offset="100%" stop-color="#D4956A"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5D27A"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#A07820"/>
+    </linearGradient>
+    <linearGradient id="syringeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8E8E8"/>
+      <stop offset="100%" stop-color="#CCCCCC"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2C1A0E"/>
+      <stop offset="100%" stop-color="#1A0A05"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.2)"/>
+    </filter>
+  </defs>
+
+  <!-- Pink Background Circle -->
+  <circle cx="100" cy="100" r="99" fill="url(#bgGrad)" stroke="#FF1493" stroke-width="1"/>
+
+  <!-- === SYRINGE (left side) === -->
+  <!-- Syringe barrel -->
+  <rect x="34" y="62" width="10" height="52" rx="3" fill="url(#syringeGrad)" stroke="#AAA" stroke-width="0.5"/>
+  <!-- Syringe plunger grip (top) -->
+  <rect x="31" y="58" width="16" height="6" rx="2" fill="#C0392B"/>
+  <!-- Syringe plunger rod -->
+  <rect x="38" y="52" width="2.5" height="12" rx="1" fill="#999"/>
+  <!-- Syringe plunger top handle -->
+  <rect x="34" y="50" width="10" height="4" rx="2" fill="#AAA"/>
+  <!-- Liquid in syringe (pink/red) -->
+  <rect x="35.5" y="78" width="7" height="30" rx="1.5" fill="#C2185B" opacity="0.7"/>
+  <!-- Measurement lines on syringe -->
+  <line x1="34" y1="72" x2="37" y2="72" stroke="#999" stroke-width="0.8"/>
+  <line x1="34" y1="80" x2="37" y2="80" stroke="#999" stroke-width="0.8"/>
+  <line x1="34" y1="88" x2="37" y2="88" stroke="#999" stroke-width="0.8"/>
+  <line x1="34" y1="96" x2="37" y2="96" stroke="#999" stroke-width="0.8"/>
+  <!-- Syringe tip / needle -->
+  <rect x="37.5" y="114" width="3" height="12" rx="1" fill="#BBB"/>
+  <!-- Needle -->
+  <line x1="39" y1="126" x2="39" y2="136" stroke="#AAA" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Needle tip reflection -->
+  <line x1="39" y1="126" x2="39" y2="130" stroke="#DDD" stroke-width="0.8"/>
+
+  <!-- === WOMAN ILLUSTRATION === -->
+
+  <!-- Neck -->
+  <path d="M88 118 Q100 122 112 118 L111 108 Q100 113 89 108 Z" fill="url(#skinGrad)"/>
+
+  <!-- Shoulders / Jacket (black clinical top) -->
+  <path d="M68 160 Q72 130 85 122 Q100 128 115 122 Q128 130 132 160 Z" fill="#1A1A1A"/>
+  <!-- Jacket collar / lapel detail -->
+  <path d="M94 128 L100 148 L106 128 Q100 132 94 128 Z" fill="#2D2D2D"/>
+  <!-- White collar/shirt hint -->
+  <path d="M94 125 Q100 129 106 125 Q103 123 100 123 Q97 123 94 125 Z" fill="#F0F0F0"/>
+
+  <!-- Head / Face -->
+  <ellipse cx="100" cy="88" rx="22" ry="26" fill="url(#skinGrad)"/>
+
+  <!-- === HAIR === -->
+  <!-- Hair base / back -->
+  <path d="M78 85 Q76 60 100 58 Q124 60 122 85 Q120 70 100 68 Q80 70 78 85 Z" fill="url(#hairGrad)"/>
+  <!-- Hair top bun shape -->
+  <ellipse cx="100" cy="63" rx="14" ry="10" fill="url(#hairGrad)"/>
+  <!-- Bun highlight -->
+  <ellipse cx="96" cy="60" rx="5" ry="3" fill="#3D2010" opacity="0.5"/>
+  <!-- Hair sides -->
+  <path d="M78 85 Q74 95 76 108 Q80 100 82 95 Z" fill="url(#hairGrad)"/>
+  <path d="M122 85 Q126 95 124 108 Q120 100 118 95 Z" fill="url(#hairGrad)"/>
+  <!-- Hair strands highlight -->
+  <path d="M82 70 Q84 75 83 82" stroke="#4A2810" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M118 70 Q116 75 117 82" stroke="#4A2810" stroke-width="1" fill="none" opacity="0.6"/>
+
+  <!-- === FACE FEATURES === -->
+
+  <!-- Eyebrows (defined / arched) -->
+  <path d="M86 80 Q90 77 95 79" stroke="#2C1A0E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M105 79 Q110 77 114 80" stroke="#2C1A0E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Eyes (dramatic / made up) -->
+  <!-- Left eye shadow -->
+  <ellipse cx="90.5" cy="87" rx="7" ry="4.5" fill="#C8A8D8" opacity="0.4"/>
+  <!-- Left eye white -->
+  <ellipse cx="90.5" cy="87.5" rx="5.5" ry="3.5" fill="white"/>
+  <!-- Left iris -->
+  <ellipse cx="90.5" cy="87.5" rx="3.2" ry="3.2" fill="#4A90D9"/>
+  <!-- Left pupil -->
+  <ellipse cx="90.5" cy="87.5" rx="1.8" ry="1.8" fill="#1A1A1A"/>
+  <!-- Left eye highlight -->
+  <ellipse cx="91.5" cy="86.5" rx="0.9" ry="0.9" fill="white"/>
+  <!-- Left eyeliner (top) -->
+  <path d="M84.5 85.5 Q90.5 83.5 96.5 85.5" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Left lash wing -->
+  <path d="M96.5 85.5 L98 84" stroke="#1A1A1A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Right eye shadow -->
+  <ellipse cx="109.5" cy="87" rx="7" ry="4.5" fill="#C8A8D8" opacity="0.4"/>
+  <!-- Right eye white -->
+  <ellipse cx="109.5" cy="87.5" rx="5.5" ry="3.5" fill="white"/>
+  <!-- Right iris -->
+  <ellipse cx="109.5" cy="87.5" rx="3.2" ry="3.2" fill="#4A90D9"/>
+  <!-- Right pupil -->
+  <ellipse cx="109.5" cy="87.5" rx="1.8" ry="1.8" fill="#1A1A1A"/>
+  <!-- Right eye highlight -->
+  <ellipse cx="110.5" cy="86.5" rx="0.9" ry="0.9" fill="white"/>
+  <!-- Right eyeliner (top) -->
+  <path d="M103.5 85.5 Q109.5 83.5 115.5 85.5" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Right lash wing -->
+  <path d="M103.5 85.5 L102 84" stroke="#1A1A1A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+
+  <!-- Bottom lashes -->
+  <path d="M86 91 Q87 93 88 91.5" stroke="#1A1A1A" stroke-width="0.8" fill="none"/>
+  <path d="M106 91 Q107 93 108 91.5" stroke="#1A1A1A" stroke-width="0.8" fill="none"/>
+
+  <!-- Nose -->
+  <path d="M99 90 Q97 97 96 99 Q100 101 104 99 Q103 97 101 90" fill="none" stroke="#C5956A" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Ear (right, visible) -->
+  <ellipse cx="122" cy="91" rx="4" ry="5.5" fill="#E0A875"/>
+  <ellipse cx="122" cy="91" rx="2" ry="3" fill="#D4956A"/>
+  <!-- Earring (gold drop) -->
+  <ellipse cx="122" cy="98" rx="3" ry="4" fill="url(#goldGrad)" filter="url(#shadow)"/>
+  <circle cx="122" cy="97" r="1" fill="#F5D27A"/>
+
+  <!-- Cheek blush -->
+  <ellipse cx="84" cy="97" rx="6" ry="4" fill="#E8A0B0" opacity="0.35"/>
+  <ellipse cx="116" cy="97" rx="6" ry="4" fill="#E8A0B0" opacity="0.35"/>
+
+  <!-- Lips (gold — signature Adiva element) -->
+  <path d="M92 106 Q96 103 100 104 Q104 103 108 106 Q104 108 100 108 Q96 108 92 106 Z" fill="url(#goldGrad)"/>
+  <path d="M92 106 Q96 109 100 110 Q104 109 108 106 Q104 112 100 112.5 Q96 112 92 106 Z" fill="url(#goldGrad)"/>
+  <!-- Cupid's bow highlight -->
+  <path d="M96 104.5 Q100 103.5 104 104.5" stroke="#F5D27A" stroke-width="0.8" fill="none"/>
+  <!-- Lip shine -->
+  <ellipse cx="100" cy="107" rx="4" ry="1.5" fill="rgba(255,220,100,0.4)"/>
+
+  <!-- === GOLD TEXT: ADIVA'S === -->
+  <text x="100" y="148"
+        font-family="'Cormorant Garamond', 'Georgia', serif"
+        font-size="22"
+        font-weight="700"
+        letter-spacing="2"
+        text-anchor="middle"
+        fill="url(#goldGrad)"
+        filter="url(#shadow)">ADIVA'S</text>
+
+  <!-- === GOLD TEXT: CLINIC === -->
+  <text x="100" y="164"
+        font-family="'Cormorant Garamond', 'Georgia', serif"
+        font-size="13"
+        font-weight="600"
+        letter-spacing="5"
+        text-anchor="middle"
+        fill="url(#goldGrad)">CLINIC</text>
+
+  <!-- Thin gold decorative line under CLINIC -->
+  <line x1="78" y1="168" x2="122" y2="168" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.7"/>
+
+</svg>
