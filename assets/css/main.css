@@ -2709,7 +2709,9 @@ html, body {
 @media (max-width: 768px) {
     :root { --spacing-margin: 40px; }
     .adivas-container { padding-left: 40px; padding-right: 40px; }
-    .header-inner { height: auto; min-height: 74px; padding: 10px 0; gap: 12px; }
+    .header-inner { height: auto; min-height: 74px; padding-top: 12px; padding-bottom: 12px; gap: 14px; }
+    .site-branding { flex: 1; min-width: 0; }
+    .header-action-group { flex-shrink: 0; }
     .barbie-brand-logo { min-width: 0; flex: 1; gap: 10px; }
     .brand-text-stack { min-width: 0; }
     .brand-logo-pill { width: 46px; height: 46px; border-radius: 12px; }
