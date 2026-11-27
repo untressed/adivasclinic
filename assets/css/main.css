@@ -2683,8 +2683,22 @@ html, body {
     min-width: 0;
 }
 
+@media (max-width: 1240px) {
+    .adivas-container { padding-left: 36px; padding-right: 36px; }
+    .barbie-navigation .barbie-menu { gap: 10px; }
+    .barbie-menu a { font-size: 0.74rem; letter-spacing: 0.05em; }
+    .brand-word-top, .brand-word-bottom { font-size: 1.15rem; }
+    .brand-word-sub { font-size: 0.5rem; }
+    .header-action-group .btn-barbie-book { padding: 11px 18px; font-size: 0.75rem; }
+}
+
 @media (max-width: 1023px) {
     .adivas-container { padding-left: 40px; padding-right: 40px; }
+    .header-inner { height: auto; min-height: 76px; padding-top: 12px; padding-bottom: 12px; gap: 16px; }
+    .site-branding { flex: 1; min-width: 0; }
+    .barbie-brand-logo { min-width: 0; }
+    .brand-text-stack { min-width: 0; }
+    .brand-word-sub { white-space: normal; line-height: 1.25; }
     .barbie-navigation { display: none; }
     .mobile-toggle { display: flex; }
     .package-card.featured-package { transform: none; }
