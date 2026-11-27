@@ -1729,7 +1729,7 @@ button, input, select, textarea { font-family: inherit; }
 .trust-text h4 { font-size: 0.88rem; font-weight: 700; color: #FFFFFF; }
 .trust-text p { font-size: 0.775rem; color: #B496A4; }
 
-.footer-main-content { padding: 65px 0 45px; }
+.footer-main-content { padding-top: 65px; padding-bottom: 45px; }
 .footer-grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
@@ -2867,7 +2867,7 @@ html, body {
     .cta-banner-buttons { flex-direction: column; width: 100%; gap: 12px; }
     .cta-banner-buttons a { width: 100%; }
     .footer-trust-banner { padding: 30px 0; }
-    .footer-main-content { padding: 44px 0 32px; }
+    .footer-main-content { padding-top: 44px; padding-bottom: 32px; }
     .footer-bottom-inner { flex-direction: column; text-align: center; gap: 12px; }
     .footer-bottom-links { justify-content: center; flex-wrap: wrap; }
     .page-article, .single-article { padding: 30px 20px; }
