@@ -20,7 +20,7 @@
 <div id="adivas-preloader" class="adivas-preloader" aria-hidden="true">
     <div class="preloader-content">
         <div class="pink-syringe-loader">
-            <svg width="140" height="190" viewBox="0 -38 140 232" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
+            <svg width="140" height="220" viewBox="0 -38 140 238" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
                 <defs>
                     <linearGradient id="syringePinkFluid" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stop-color="#D81B60"/>
@@ -49,8 +49,8 @@
                     </clipPath>
                 </defs>
 
-                <!-- Tilted Syringe Assembly -->
-                <g transform="rotate(-18 70 92)">
+                <!-- Upright Syringe Assembly (Needle Pointing Up, Plunger Pulling Down) -->
+                <g transform="rotate(180 70 82)">
                     <!-- Glass Barrel Back -->
                     <rect x="50" y="54" width="40" height="86" rx="7" fill="url(#syringeGlassCyl)" stroke="#5B123B" stroke-width="2"/>
 
