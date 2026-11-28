@@ -20,7 +20,7 @@
 <div id="adivas-preloader" class="adivas-preloader" aria-hidden="true">
     <div class="preloader-content">
         <div class="pink-syringe-loader">
-            <svg width="150" height="190" viewBox="0 0 140 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
+            <svg width="140" height="190" viewBox="0 -38 140 232" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
                 <defs>
                     <linearGradient id="syringePinkFluid" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stop-color="#D81B60"/>
@@ -50,7 +50,7 @@
                 </defs>
 
                 <!-- Tilted Syringe Assembly -->
-                <g transform="rotate(-18 70 100)">
+                <g transform="rotate(-18 70 92)">
                     <!-- Glass Barrel Back -->
                     <rect x="50" y="54" width="40" height="86" rx="7" fill="url(#syringeGlassCyl)" stroke="#5B123B" stroke-width="2"/>
 
@@ -69,12 +69,12 @@
                         </g>
                     </g>
 
-                    <!-- Plunger Rod & Double-Ribbed Rubber Stopper (moves in exact sync with fluid) -->
+                    <!-- Plunger Rod & Double-Ribbed Rubber Stopper (thumb press stays above barrel at all times) -->
                     <g class="syringe-plunger-group">
-                        <!-- Thumb Press -->
-                        <rect x="52" y="10" width="36" height="7" rx="3.5" fill="url(#syringeGold)" stroke="#5B123B" stroke-width="1.6"/>
-                        <!-- Plunger Stem -->
-                        <rect x="65" y="17" width="10" height="44" rx="2" fill="url(#syringeSteel)" stroke="#5B123B" stroke-width="1.5"/>
+                        <!-- Thumb Press (always above finger flange y=49) -->
+                        <rect x="50" y="-32" width="40" height="8" rx="4" fill="url(#syringeGold)" stroke="#5B123B" stroke-width="1.6"/>
+                        <!-- Tall Plunger Stem -->
+                        <rect x="65" y="-24" width="10" height="85" rx="2" fill="url(#syringeSteel)" stroke="#5B123B" stroke-width="1.5"/>
                         <!-- Double-Ribbed Stopper -->
                         <rect x="53" y="60" width="34" height="6" rx="2.5" fill="#300D20"/>
                         <rect x="53" y="67" width="34" height="6" rx="2.5" fill="#4A1533"/>
