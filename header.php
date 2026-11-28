@@ -16,43 +16,59 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<!-- Pink Butterfly Loading Screen -->
+<!-- Pink Syringe Loading Screen -->
 <div id="adivas-preloader" class="adivas-preloader" aria-hidden="true">
     <div class="preloader-content">
-        <div class="pink-butterfly-loader">
-            <svg width="180" height="156" viewBox="0 0 120 104" fill="none" xmlns="http://www.w3.org/2000/svg" class="butterfly-svg">
+        <div class="pink-syringe-loader">
+            <svg width="110" height="190" viewBox="0 0 110 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
                 <defs>
-                    <linearGradient id="wingPinkMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FF2B85"/>
-                        <stop offset="55%" stop-color="#FF69B4"/>
-                        <stop offset="100%" stop-color="#FFB6D5"/>
+                    <linearGradient id="syringePinkFluid" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#D81B60"/>
+                        <stop offset="55%" stop-color="#FF2B85"/>
+                        <stop offset="100%" stop-color="#FF85B8"/>
                     </linearGradient>
-                    <linearGradient id="wingPinkSoft" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FF85B8"/>
-                        <stop offset="100%" stop-color="#FFE0EF"/>
+                    <linearGradient id="syringeGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                        <stop offset="35%" stop-color="#FFF5FA" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#FFE0EF" stop-opacity="0.85"/>
                     </linearGradient>
+                    <clipPath id="syringeBarrelClip">
+                        <rect x="40" y="54" width="30" height="78" rx="4"/>
+                    </clipPath>
                 </defs>
-                <!-- Left Wings -->
-                <g class="butterfly-wing-left">
-                    <path d="M58 46 C44 10, 6 6, 8 36 C10 56, 36 60, 58 52 Z" fill="url(#wingPinkMain)" stroke="#D81B60" stroke-width="1.5"/>
-                    <path d="M58 54 C36 58, 16 74, 26 90 C36 102, 54 84, 58 62 Z" fill="url(#wingPinkSoft)" stroke="#FF2B85" stroke-width="1.5"/>
-                    <circle cx="26" cy="34" r="5" fill="#FFFFFF" opacity="0.7"/>
-                    <circle cx="34" cy="76" r="3.5" fill="#FFFFFF" opacity="0.65"/>
+
+                <!-- Animated Plunger (pulls upward as pink fluid fills) -->
+                <g class="syringe-plunger-group">
+                    <rect x="41" y="18" width="28" height="6" rx="3" fill="#5B123B"/>
+                    <rect x="52" y="24" width="6" height="44" rx="2" fill="#8E687D"/>
+                    <rect x="42" y="64" width="26" height="8" rx="3" fill="#300D20"/>
                 </g>
-                <!-- Right Wings -->
-                <g class="butterfly-wing-right">
-                    <path d="M62 46 C76 10, 114 6, 112 36 C110 56, 84 60, 62 52 Z" fill="url(#wingPinkMain)" stroke="#D81B60" stroke-width="1.5"/>
-                    <path d="M62 54 C84 58, 104 74, 94 90 C84 102, 66 84, 62 62 Z" fill="url(#wingPinkSoft)" stroke="#FF2B85" stroke-width="1.5"/>
-                    <circle cx="94" cy="34" r="5" fill="#FFFFFF" opacity="0.7"/>
-                    <circle cx="86" cy="76" r="3.5" fill="#FFFFFF" opacity="0.65"/>
+
+                <!-- Glass Barrel -->
+                <rect x="38" y="52" width="34" height="82" rx="6" fill="url(#syringeGlass)" stroke="#5B123B" stroke-width="2.2"/>
+
+                <!-- Rising Pink Fluid inside Barrel -->
+                <g clip-path="url(#syringeBarrelClip)">
+                    <rect x="38" y="54" width="34" height="78" fill="url(#syringePinkFluid)" class="syringe-fluid-fill"/>
+                    <!-- Glossy highlight on fluid -->
+                    <rect x="44" y="54" width="5" height="78" fill="#FFFFFF" opacity="0.28"/>
                 </g>
-                <!-- Body & Antennae -->
-                <ellipse cx="60" cy="56" rx="3.8" ry="18" fill="#5B123B"/>
-                <circle cx="60" cy="35" r="4.5" fill="#5B123B"/>
-                <path d="M58 32 C54 20, 46 18, 42 20" stroke="#C4931E" stroke-width="2" stroke-linecap="round"/>
-                <path d="M62 32 C66 20, 74 18, 78 20" stroke="#C4931E" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="42" cy="20" r="2" fill="#FF2B85"/>
-                <circle cx="78" cy="20" r="2" fill="#FF2B85"/>
+
+                <!-- Finger Flange -->
+                <rect x="28" y="48" width="54" height="7" rx="3.5" fill="#5B123B"/>
+
+                <!-- Measurement Tick Marks -->
+                <line x1="40" y1="68" x2="49" y2="68" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="40" y1="82" x2="47" y2="82" stroke="#5B123B" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="40" y1="96" x2="49" y2="96" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="40" y1="110" x2="47" y2="110" stroke="#5B123B" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="40" y1="124" x2="49" y2="124" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
+
+                <!-- Needle Hub & Fine Needle -->
+                <path d="M47 134 H63 L60 146 H50 Z" fill="#FF2B85" stroke="#5B123B" stroke-width="1.8"/>
+                <rect x="53" y="146" width="4" height="8" rx="1" fill="#C4931E"/>
+                <line x1="55" y1="154" x2="55" y2="178" stroke="#5B123B" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="55" cy="181" r="2.8" fill="#FF2B85" class="syringe-drop"/>
             </svg>
         </div>
         <span class="preloader-brand">ADIVA'S CLINIC</span>
@@ -87,7 +103,7 @@
                     <span>+44 7706 125990</span>
                 </a>
                 <span class="announcement-divider">|</span>
-                <a href="https://wa.me/447706125990" target="_blank" rel="noopener noreferrer" class="top-whatsapp-link">
+                <a href="https://wa.me/447741877254" target="_blank" rel="noopener noreferrer" class="top-whatsapp-link">
                     <span><?php esc_html_e( 'WhatsApp Enquiries', 'adivasclinic' ); ?></span>
                 </a>
                 <span class="announcement-divider">|</span>
@@ -179,7 +195,7 @@
 
                 <div class="mobile-drawer-footer">
                     <a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>" class="btn-barbie-book btn-block"><?php esc_html_e( 'BOOK NOW ✦', 'adivasclinic' ); ?></a>
-                    <a href="https://wa.me/447706125990" class="btn-luxe btn-luxe-outline btn-block" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/447741877254" class="btn-luxe btn-luxe-outline btn-block" target="_blank" rel="noopener noreferrer">
                         <span><?php esc_html_e( 'Chat on WhatsApp', 'adivasclinic' ); ?></span>
                     </a>
                     <div class="mobile-social-row">

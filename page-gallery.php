@@ -236,7 +236,7 @@ get_header(); ?>
                         <span><?php esc_html_e( 'BOOK YOUR CONSULTATION', 'adivasclinic' ); ?></span>
                         <span class="sparkle-icon">✦</span>
                     </a>
-                    <a href="https://wa.me/447706125990" class="btn-barbie-outline" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/447741877254" class="btn-barbie-outline" target="_blank" rel="noopener noreferrer">
                         <span><?php esc_html_e( 'CHAT ON WHATSAPP', 'adivasclinic' ); ?></span>
                     </a>
                 </div>

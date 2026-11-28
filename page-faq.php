@@ -144,7 +144,7 @@ get_header(); ?>
                 <h3><?php esc_html_e( 'Still Have a Question?', 'adivasclinic' ); ?></h3>
                 <p><?php esc_html_e( 'Practitioner Adiva is available directly on our VIP WhatsApp line to answer any clinical or booking questions.', 'adivasclinic' ); ?></p>
                 <div class="faq-contact-buttons">
-                    <a href="https://wa.me/447706125990" class="btn-barbie-book" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/447741877254" class="btn-barbie-book" target="_blank" rel="noopener noreferrer">
                         <span><?php esc_html_e( 'MESSAGE ON WHATSAPP', 'adivasclinic' ); ?></span>
                         <span class="sparkle-icon">✦</span>
                     </a>

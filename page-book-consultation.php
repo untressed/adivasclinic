@@ -36,7 +36,7 @@ get_header(); ?>
                         </div>
                         <div class="contact-detail-row">
                             <span class="contact-detail-label"><?php esc_html_e( 'WhatsApp VIP Line', 'adivasclinic' ); ?></span>
-                            <span class="contact-detail-value"><a href="https://wa.me/447706125990" target="_blank" rel="noopener">+44 7706 125990</a></span>
+                            <span class="contact-detail-value"><a href="https://wa.me/447741877254" target="_blank" rel="noopener">07741877254</a></span>
                         </div>
                         <div class="contact-detail-row">
                             <span class="contact-detail-label"><?php esc_html_e( 'Email', 'adivasclinic' ); ?></span>
@@ -52,7 +52,7 @@ get_header(); ?>
                         </div>
 
                         <div class="card-btn-wrap">
-                            <a href="https://wa.me/447706125990?text=<?php echo rawurlencode("Hello Adiva's Clinic Studio, I would like to book a consultation."); ?>" class="btn-barbie-white btn-block" target="_blank" rel="noopener noreferrer">
+                            <a href="https://wa.me/447741877254?text=<?php echo rawurlencode("Hello Adiva's Clinic Studio, I would like to book a consultation."); ?>" class="btn-barbie-white btn-block" target="_blank" rel="noopener noreferrer">
                                 <span><?php esc_html_e( 'CHAT NOW ON WHATSAPP', 'adivasclinic' ); ?></span>
                                 <span class="sparkle-icon">✦</span>
                             </a>

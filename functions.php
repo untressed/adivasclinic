@@ -103,7 +103,7 @@ function adivasclinic_scripts() {
     wp_localize_script( 'adivas-main-script', 'adivasData', array(
         'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
         'clinicPhone'=> '+44 7706 125990',
-        'whatsappUrl'=> 'https://wa.me/447706125990?text=' . rawurlencode("Hello Adiva's Clinic, I would like to book a consultation."),
+        'whatsappUrl'=> 'https://wa.me/447741877254?text=' . rawurlencode("Hello Adiva's Clinic, I would like to book a consultation."),
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'adivasclinic_scripts' );

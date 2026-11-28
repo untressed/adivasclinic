@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Construct WhatsApp direct consultation message
             const msg = `Hello Adiva's Clinic,\n\nI would like to book a consultation:\n• Name: ${name}\n• Phone: ${phone}\n• Treatment: ${treatment}\n• Notes: ${notes || 'N/A'}`;
-            const waUrl = `https://wa.me/447706125990?text=${encodeURIComponent(msg)}`;
+            const waUrl = `https://wa.me/447741877254?text=${encodeURIComponent(msg)}`;
 
             // Confirmation message in UI
             const formContainer = bookingForm.parentElement;
