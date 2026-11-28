@@ -16,59 +16,92 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<!-- Pink Syringe Loading Screen -->
+<!-- Luxury Pink Syringe Loading Screen -->
 <div id="adivas-preloader" class="adivas-preloader" aria-hidden="true">
     <div class="preloader-content">
         <div class="pink-syringe-loader">
-            <svg width="110" height="190" viewBox="0 0 110 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
+            <svg width="150" height="190" viewBox="0 0 140 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="syringe-svg">
                 <defs>
-                    <linearGradient id="syringePinkFluid" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <linearGradient id="syringePinkFluid" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" stop-color="#D81B60"/>
-                        <stop offset="55%" stop-color="#FF2B85"/>
-                        <stop offset="100%" stop-color="#FF85B8"/>
+                        <stop offset="35%" stop-color="#FF2B85"/>
+                        <stop offset="70%" stop-color="#FF74B1"/>
+                        <stop offset="100%" stop-color="#E0166B"/>
                     </linearGradient>
-                    <linearGradient id="syringeGlass" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
-                        <stop offset="35%" stop-color="#FFF5FA" stop-opacity="0.65"/>
-                        <stop offset="100%" stop-color="#FFE0EF" stop-opacity="0.85"/>
+                    <linearGradient id="syringeGlassCyl" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                        <stop offset="22%" stop-color="#FFF5FA" stop-opacity="0.55"/>
+                        <stop offset="78%" stop-color="#FFE6F2" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#FFD0E6" stop-opacity="0.88"/>
+                    </linearGradient>
+                    <linearGradient id="syringeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#B8860B"/>
+                        <stop offset="45%" stop-color="#F6D77B"/>
+                        <stop offset="100%" stop-color="#C4931E"/>
+                    </linearGradient>
+                    <linearGradient id="syringeSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#9BA4B5"/>
+                        <stop offset="50%" stop-color="#F1F5F9"/>
+                        <stop offset="100%" stop-color="#7C8594"/>
                     </linearGradient>
                     <clipPath id="syringeBarrelClip">
-                        <rect x="40" y="54" width="30" height="78" rx="4"/>
+                        <rect x="52" y="56" width="36" height="82" rx="4"/>
                     </clipPath>
                 </defs>
 
-                <!-- Animated Plunger (pulls upward as pink fluid fills) -->
-                <g class="syringe-plunger-group">
-                    <rect x="41" y="18" width="28" height="6" rx="3" fill="#5B123B"/>
-                    <rect x="52" y="24" width="6" height="44" rx="2" fill="#8E687D"/>
-                    <rect x="42" y="64" width="26" height="8" rx="3" fill="#300D20"/>
+                <!-- Tilted Syringe Assembly -->
+                <g transform="rotate(-18 70 100)">
+                    <!-- Glass Barrel Back -->
+                    <rect x="50" y="54" width="40" height="86" rx="7" fill="url(#syringeGlassCyl)" stroke="#5B123B" stroke-width="2"/>
+
+                    <!-- Rising Pink Fluid (locked to plunger stopper) -->
+                    <g clip-path="url(#syringeBarrelClip)">
+                        <g class="syringe-fluid-group">
+                            <rect x="50" y="72" width="40" height="90" fill="url(#syringePinkFluid)"/>
+                            <!-- Glossy Top Meniscus -->
+                            <ellipse cx="70" cy="72" rx="18" ry="3.5" fill="#FFB6D5" opacity="0.85"/>
+                            <!-- Cylindrical Specular Shine -->
+                            <rect x="57" y="72" width="6" height="90" fill="#FFFFFF" opacity="0.32"/>
+                            <!-- Micro Serum Bubbles -->
+                            <circle cx="75" cy="96" r="2.2" fill="#FFFFFF" opacity="0.55"/>
+                            <circle cx="64" cy="112" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+                            <circle cx="78" cy="122" r="1.8" fill="#FFFFFF" opacity="0.5"/>
+                        </g>
+                    </g>
+
+                    <!-- Plunger Rod & Double-Ribbed Rubber Stopper (moves in exact sync with fluid) -->
+                    <g class="syringe-plunger-group">
+                        <!-- Thumb Press -->
+                        <rect x="52" y="10" width="36" height="7" rx="3.5" fill="url(#syringeGold)" stroke="#5B123B" stroke-width="1.6"/>
+                        <!-- Plunger Stem -->
+                        <rect x="65" y="17" width="10" height="44" rx="2" fill="url(#syringeSteel)" stroke="#5B123B" stroke-width="1.5"/>
+                        <!-- Double-Ribbed Stopper -->
+                        <rect x="53" y="60" width="34" height="6" rx="2.5" fill="#300D20"/>
+                        <rect x="53" y="67" width="34" height="6" rx="2.5" fill="#4A1533"/>
+                    </g>
+
+                    <!-- Finger Flange (Rose-Gold) -->
+                    <rect x="38" y="49" width="64" height="8" rx="4" fill="url(#syringeGold)" stroke="#5B123B" stroke-width="1.8"/>
+
+                    <!-- Barrel Glass Front Specular Highlight & Measurement Scale -->
+                    <rect x="55" y="58" width="5" height="78" rx="2.5" fill="#FFFFFF" opacity="0.45"/>
+                    <line x1="52" y1="72" x2="62" y2="72" stroke="#5B123B" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="52" y1="86" x2="59" y2="86" stroke="#5B123B" stroke-width="1.3" stroke-linecap="round"/>
+                    <line x1="52" y1="100" x2="62" y2="100" stroke="#5B123B" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="52" y1="114" x2="59" y2="114" stroke="#5B123B" stroke-width="1.3" stroke-linecap="round"/>
+                    <line x1="52" y1="128" x2="62" y2="128" stroke="#5B123B" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Luer-Lock Collar & Needle Hub -->
+                    <path d="M58 140 H82 L78 151 H62 Z" fill="url(#syringeGold)" stroke="#5B123B" stroke-width="1.8"/>
+                    <path d="M64 151 H76 L73 160 H67 Z" fill="#FF2B85" stroke="#5B123B" stroke-width="1.5"/>
+
+                    <!-- Stainless Steel Bevel Needle -->
+                    <line x1="70" y1="160" x2="70" y2="184" stroke="#5B123B" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="69.5" y1="160" x2="69.5" y2="183" stroke="#E2E8F0" stroke-width="0.9"/>
+
+                    <!-- Glistening Pink Serum Droplet -->
+                    <path d="M70 183 C73 186.5, 73 190, 70 190 C67 190, 67 186.5, 70 183 Z" fill="#FF2B85" class="syringe-drop"/>
                 </g>
-
-                <!-- Glass Barrel -->
-                <rect x="38" y="52" width="34" height="82" rx="6" fill="url(#syringeGlass)" stroke="#5B123B" stroke-width="2.2"/>
-
-                <!-- Rising Pink Fluid inside Barrel -->
-                <g clip-path="url(#syringeBarrelClip)">
-                    <rect x="38" y="54" width="34" height="78" fill="url(#syringePinkFluid)" class="syringe-fluid-fill"/>
-                    <!-- Glossy highlight on fluid -->
-                    <rect x="44" y="54" width="5" height="78" fill="#FFFFFF" opacity="0.28"/>
-                </g>
-
-                <!-- Finger Flange -->
-                <rect x="28" y="48" width="54" height="7" rx="3.5" fill="#5B123B"/>
-
-                <!-- Measurement Tick Marks -->
-                <line x1="40" y1="68" x2="49" y2="68" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="40" y1="82" x2="47" y2="82" stroke="#5B123B" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="40" y1="96" x2="49" y2="96" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="40" y1="110" x2="47" y2="110" stroke="#5B123B" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="40" y1="124" x2="49" y2="124" stroke="#5B123B" stroke-width="1.6" stroke-linecap="round"/>
-
-                <!-- Needle Hub & Fine Needle -->
-                <path d="M47 134 H63 L60 146 H50 Z" fill="#FF2B85" stroke="#5B123B" stroke-width="1.8"/>
-                <rect x="53" y="146" width="4" height="8" rx="1" fill="#C4931E"/>
-                <line x1="55" y1="154" x2="55" y2="178" stroke="#5B123B" stroke-width="1.8" stroke-linecap="round"/>
-                <circle cx="55" cy="181" r="2.8" fill="#FF2B85" class="syringe-drop"/>
             </svg>
         </div>
         <span class="preloader-brand">ADIVA'S CLINIC</span>
