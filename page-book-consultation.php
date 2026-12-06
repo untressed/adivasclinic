@@ -114,16 +114,24 @@ get_header(); ?>
                                 <div class="treatment-dropdown-row">
                                     <select id="treatment_choice" name="treatment_choice" class="form-select">
                                         <option value="" selected><?php esc_html_e( 'Select a treatment...', 'adivasclinic' ); ?></option>
-                                        <option value="Consultation" data-price="40" data-mins="15"><?php esc_html_e( 'Consultation (£40.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Under Eye Filler" data-price="300" data-mins="30"><?php esc_html_e( 'Under Eye Filler (£300.00 · 30 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Cheek Filler" data-price="250" data-mins="45"><?php esc_html_e( 'Cheek Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Jaw Line Filler" data-price="250" data-mins="45"><?php esc_html_e( 'Jaw Line Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Chin Filler" data-price="190" data-mins="45"><?php esc_html_e( 'Chin Filler (£190.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Non Surgical Rhinoplasty" data-price="180" data-mins="45"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Lip Top Up" data-price="60" data-mins="15"><?php esc_html_e( 'Lip Top Up (£60.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Botox 2 Areas" data-price="240" data-mins="15"><?php esc_html_e( 'Botox 2 Areas (£240.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Hydrafacial" data-price="80" data-mins="45"><?php esc_html_e( 'Hydrafacial (£80.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Microneedling X3 Package" data-price="240" data-mins="45"><?php esc_html_e( 'Microneedling X3 Package (£240.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        <optgroup label="<?php esc_attr_e( 'Consultation', 'adivasclinic' ); ?>">
+                                            <option value="Consultation" data-price="40" data-mins="15"><?php esc_html_e( 'Consultation (£40.00 · 15 mins)', 'adivasclinic' ); ?></option>
+                                        </optgroup>
+                                        <optgroup label="<?php esc_attr_e( 'Facial Contouring Fillers', 'adivasclinic' ); ?>">
+                                            <option value="Under Eye Filler" data-price="300" data-mins="30"><?php esc_html_e( 'Under Eye Filler (£300.00 · 30 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Cheek Filler" data-price="250" data-mins="45"><?php esc_html_e( 'Cheek Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Jaw Line Filler" data-price="250" data-mins="45"><?php esc_html_e( 'Jaw Line Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Chin Filler" data-price="190" data-mins="45"><?php esc_html_e( 'Chin Filler (£190.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Non Surgical Rhinoplasty" data-price="180" data-mins="45"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        </optgroup>
+                                        <optgroup label="<?php esc_attr_e( 'Lip & Anti-Wrinkle', 'adivasclinic' ); ?>">
+                                            <option value="Lip Top Up" data-price="60" data-mins="15"><?php esc_html_e( 'Lip Top Up (£60.00 · 15 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Botox 2 Areas" data-price="240" data-mins="15"><?php esc_html_e( 'Botox 2 Areas (£240.00 · 15 mins)', 'adivasclinic' ); ?></option>
+                                        </optgroup>
+                                        <optgroup label="<?php esc_attr_e( 'Facials & Packages', 'adivasclinic' ); ?>">
+                                            <option value="Hydrafacial" data-price="80" data-mins="45"><?php esc_html_e( 'Hydrafacial (£80.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                            <option value="Microneedling X3 Package" data-price="240" data-mins="45"><?php esc_html_e( 'Microneedling X3 Package (£240.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        </optgroup>
                                     </select>
                                     <button type="button" id="addMoreTreatmentBtn" class="btn-add-treatment">
                                         <span>+ <?php esc_html_e( 'Add More', 'adivasclinic' ); ?></span>

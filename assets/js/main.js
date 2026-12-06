@@ -146,12 +146,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const selectedTreatments = [];
     const allTreatmentOptions = treatmentSelect
-        ? Array.from(treatmentSelect.options).slice(1).map(opt => ({
-              value: opt.value,
-              text: opt.text,
-              price: parseFloat(opt.getAttribute('data-price') || '0'),
-              mins: parseInt(opt.getAttribute('data-mins') || '0', 10),
-          }))
+        ? Array.from(treatmentSelect.options)
+              .filter(opt => opt.value !== '')
+              .map(opt => ({
+                  value: opt.value,
+                  text: opt.text,
+                  category: opt.parentElement && opt.parentElement.tagName === 'OPTGROUP' ? opt.parentElement.label : '',
+                  price: parseFloat(opt.getAttribute('data-price') || '0'),
+                  mins: parseInt(opt.getAttribute('data-mins') || '0', 10),
+              }))
         : [];
 
     function rebuildDropdownOptions() {
@@ -168,13 +171,31 @@ document.addEventListener('DOMContentLoaded', function () {
             : (selectedTreatments.length > 0 ? 'Select another treatment...' : 'Select a treatment...');
         treatmentSelect.appendChild(placeholder);
 
+        const groups = {};
         remaining.forEach(item => {
-            const opt = document.createElement('option');
-            opt.value = item.value;
-            opt.textContent = item.text;
-            opt.setAttribute('data-price', item.price);
-            opt.setAttribute('data-mins', item.mins);
-            treatmentSelect.appendChild(opt);
+            const cat = item.category || '';
+            if (!groups[cat]) {
+                groups[cat] = [];
+            }
+            groups[cat].push(item);
+        });
+
+        Object.keys(groups).forEach(cat => {
+            const container = cat ? document.createElement('optgroup') : treatmentSelect;
+            if (cat) {
+                container.label = cat;
+            }
+            groups[cat].forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.value;
+                opt.textContent = item.text;
+                opt.setAttribute('data-price', item.price);
+                opt.setAttribute('data-mins', item.mins);
+                container.appendChild(opt);
+            });
+            if (cat) {
+                treatmentSelect.appendChild(container);
+            }
         });
 
         treatmentSelect.disabled = remaining.length === 0;
