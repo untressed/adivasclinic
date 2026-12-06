@@ -1436,6 +1436,150 @@ button, input, select, textarea { font-family: inherit; }
     line-height: 1.5;
 }
 
+/* Multi-Treatment Picker */
+.multi-treatment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+}
+.treatment-check-item {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    background: #FFF9FC;
+    border: 2px solid rgba(255, 43, 133, 0.16);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 0 !important;
+    min-width: 0;
+}
+.treatment-check-item:hover {
+    border-color: var(--barbie-pink);
+    background: #FFFFFF;
+}
+.treatment-check-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.treatment-check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 43, 133, 0.45);
+    background: #FFFFFF;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+.treatment-check-input:checked + .treatment-check-box {
+    background: var(--barbie-pink);
+    border-color: var(--barbie-pink);
+    color: #FFFFFF;
+}
+.treatment-check-item:has(.treatment-check-input:checked) {
+    background: #FFF0F6;
+    border-color: var(--barbie-pink);
+    box-shadow: 0 4px 14px rgba(255, 43, 133, 0.12);
+}
+.treatment-check-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.treatment-check-name {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--plum-dark);
+    line-height: 1.25;
+}
+.treatment-check-meta {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--plum-muted);
+    margin-top: 2px;
+}
+.treatment-check-price {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--barbie-pink);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.selected-summary-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #FFF0F6;
+    border: 1.5px solid rgba(255, 43, 133, 0.35);
+    border-radius: 16px;
+}
+.selected-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.selected-treatment-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid rgba(255, 43, 133, 0.3);
+    color: var(--plum-dark);
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.selected-treatment-tag:hover {
+    border-color: var(--barbie-pink);
+    color: var(--barbie-pink);
+}
+.selected-treatment-tag .tag-remove {
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: var(--barbie-pink);
+    line-height: 1;
+}
+.selected-totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 43, 133, 0.18);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--plum-dark);
+}
+.selected-totals-row span:last-child {
+    color: var(--barbie-pink);
+    font-weight: 900;
+}
+.treatment-error-msg {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #D81B60;
+}
+
 /* ═══════════════════════════════════════════
    11. BEFORE & AFTER GALLERY PAGE
 ═══════════════════════════════════════════ */
@@ -2897,7 +3041,7 @@ html, body {
     .gallery-cta-box, .faq-contact-card, .qr-connect-section { margin-top: 44px; }
     .vc-list { text-align: left; }
     .package-card.featured-package { transform: none; }
-    .form-row-2 { grid-template-columns: 1fr; }
+    .form-row-2, .multi-treatment-grid { grid-template-columns: 1fr; }
     
     .footer-grid { grid-template-columns: 1fr; gap: 28px; }
     .top-announcement-right { display: none; }

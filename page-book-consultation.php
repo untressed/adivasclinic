@@ -110,28 +110,52 @@ get_header(); ?>
                             </div>
 
                             <div class="form-group">
-                                <label for="treatment_choice"><?php esc_html_e( 'Primary Treatment of Interest *', 'adivasclinic' ); ?></label>
-                                <select id="treatment_choice" name="treatment_choice" class="form-select" required>
-                                    <option value="" disabled selected><?php esc_html_e( 'Select a treatment...', 'adivasclinic' ); ?></option>
-                                    <optgroup label="<?php esc_attr_e( 'Consultation', 'adivasclinic' ); ?>">
-                                        <option value="Consultation"><?php esc_html_e( 'Consultation (£40.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Facial Contouring Fillers', 'adivasclinic' ); ?>">
-                                        <option value="Under Eye Filler"><?php esc_html_e( 'Under Eye Filler (£300.00 · 30 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Cheek Filler"><?php esc_html_e( 'Cheek Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Jaw Line Filler"><?php esc_html_e( 'Jaw Line Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Chin Filler"><?php esc_html_e( 'Chin Filler (£190.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Non Surgical Rhinoplasty"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Lip & Anti-Wrinkle', 'adivasclinic' ); ?>">
-                                        <option value="Lip Top Up"><?php esc_html_e( 'Lip Top Up (£60.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Botox 2 Areas"><?php esc_html_e( 'Botox 2 Areas (£240.00 · 15 mins)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Facials & Packages', 'adivasclinic' ); ?>">
-                                        <option value="Hydrafacial"><?php esc_html_e( 'Hydrafacial (£80.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                        <option value="Microneedling X3 Package"><?php esc_html_e( 'Microneedling X3 Package (£240.00 · 45 mins)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                </select>
+                                <label><?php esc_html_e( 'Select Treatments (Choose one or more) *', 'adivasclinic' ); ?></label>
+                                <div class="multi-treatment-grid" id="multiTreatmentPicker">
+                                    <?php
+                                    $booking_treatments = array(
+                                        array( 'name' => 'Consultation', 'price' => 40, 'mins' => 15 ),
+                                        array( 'name' => 'Under Eye Filler', 'price' => 300, 'mins' => 30 ),
+                                        array( 'name' => 'Cheek Filler', 'price' => 250, 'mins' => 45 ),
+                                        array( 'name' => 'Jaw Line Filler', 'price' => 250, 'mins' => 45 ),
+                                        array( 'name' => 'Chin Filler', 'price' => 190, 'mins' => 45 ),
+                                        array( 'name' => 'Non Surgical Rhinoplasty', 'price' => 180, 'mins' => 45 ),
+                                        array( 'name' => 'Lip Top Up', 'price' => 60, 'mins' => 15 ),
+                                        array( 'name' => 'Botox 2 Areas', 'price' => 240, 'mins' => 15 ),
+                                        array( 'name' => 'Hydrafacial', 'price' => 80, 'mins' => 45 ),
+                                        array( 'name' => 'Microneedling X3 Package', 'price' => 240, 'mins' => 45 ),
+                                    );
+                                    foreach ( $booking_treatments as $t ) :
+                                        $tid = 'treat_' . sanitize_title( $t['name'] );
+                                        ?>
+                                        <label class="treatment-check-item" for="<?php echo esc_attr( $tid ); ?>">
+                                            <input
+                                                type="checkbox"
+                                                id="<?php echo esc_attr( $tid ); ?>"
+                                                name="treatments[]"
+                                                value="<?php echo esc_attr( $t['name'] ); ?>"
+                                                data-price="<?php echo esc_attr( $t['price'] ); ?>"
+                                                data-mins="<?php echo esc_attr( $t['mins'] ); ?>"
+                                                class="treatment-check-input"
+                                            >
+                                            <span class="treatment-check-box" aria-hidden="true">✓</span>
+                                            <span class="treatment-check-info">
+                                                <span class="treatment-check-name"><?php echo esc_html( $t['name'] ); ?></span>
+                                                <span class="treatment-check-meta">⏱ <?php echo esc_html( $t['mins'] ); ?> mins</span>
+                                            </span>
+                                            <span class="treatment-check-price">£<?php echo esc_html( number_format( $t['price'], 2 ) ); ?></span>
+                                        </label>
+                                    <?php endforeach; ?>
+                                </div>
+
+                                <div id="selectedTreatmentsSummary" class="selected-summary-box" hidden>
+                                    <div class="selected-tags-row" id="selectedTreatmentTags"></div>
+                                    <div class="selected-totals-row">
+                                        <span id="selectedTreatmentCount">0 treatments</span>
+                                        <span id="selectedTreatmentTotal">£0.00 · 0 mins</span>
+                                    </div>
+                                </div>
+                                <p id="treatmentErrorMsg" class="treatment-error-msg" hidden><?php esc_html_e( 'Please select at least one treatment to continue.', 'adivasclinic' ); ?></p>
                             </div>
 
                             <div class="form-row-2">

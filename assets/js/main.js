@@ -135,18 +135,69 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Multi-Treatment Selector & Live Summary (Book Consultation Page)
+    const treatmentChecks = document.querySelectorAll('.treatment-check-input');
+    const summaryBox = document.getElementById('selectedTreatmentsSummary');
+    const tagsContainer = document.getElementById('selectedTreatmentTags');
+    const countLabel = document.getElementById('selectedTreatmentCount');
+    const totalLabel = document.getElementById('selectedTreatmentTotal');
+    const errorMsg = document.getElementById('treatmentErrorMsg');
+
+    function updateTreatmentSummary() {
+        if (!summaryBox || !tagsContainer) return;
+        const checked = Array.from(treatmentChecks).filter(cb => cb.checked);
+
+        if (checked.length === 0) {
+            summaryBox.hidden = true;
+            tagsContainer.innerHTML = '';
+            return;
+        }
+
+        if (errorMsg) errorMsg.hidden = true;
+        summaryBox.hidden = false;
+
+        let totalPrice = 0;
+        let totalMins = 0;
+        tagsContainer.innerHTML = '';
+
+        checked.forEach(cb => {
+            const price = parseFloat(cb.getAttribute('data-price') || '0');
+            const mins = parseInt(cb.getAttribute('data-mins') || '0', 10);
+            totalPrice += price;
+            totalMins += mins;
+
+            const tag = document.createElement('button');
+            tag.type = 'button';
+            tag.className = 'selected-treatment-tag';
+            tag.innerHTML = `<span>${cb.value} (£${price.toFixed(2)})</span><span class="tag-remove" aria-label="Remove">×</span>`;
+            tag.addEventListener('click', function () {
+                cb.checked = false;
+                updateTreatmentSummary();
+            });
+            tagsContainer.appendChild(tag);
+        });
+
+        countLabel.textContent = checked.length === 1 ? '1 treatment selected' : `${checked.length} treatments selected`;
+        totalLabel.textContent = `Total: £${totalPrice.toFixed(2)} · ${totalMins} mins`;
+    }
+
+    if (treatmentChecks.length > 0) {
+        treatmentChecks.forEach(cb => {
+            cb.addEventListener('change', updateTreatmentSummary);
+        });
+    }
+
     // Preselect treatment from URL query param if present
     const urlParams = new URLSearchParams(window.location.search);
     const treatmentParam = urlParams.get('treatment');
-    const treatmentSelect = document.getElementById('treatment_choice');
-    if (treatmentParam && treatmentSelect) {
-        for (let i = 0; i < treatmentSelect.options.length; i++) {
-            if (treatmentSelect.options[i].value.toLowerCase() === treatmentParam.toLowerCase() ||
-                treatmentSelect.options[i].text.toLowerCase().includes(treatmentParam.toLowerCase())) {
-                treatmentSelect.selectedIndex = i;
-                break;
+    if (treatmentParam && treatmentChecks.length > 0) {
+        const needle = treatmentParam.toLowerCase();
+        treatmentChecks.forEach(cb => {
+            if (cb.value.toLowerCase() === needle || cb.value.toLowerCase().includes(needle)) {
+                cb.checked = true;
             }
-        }
+        });
+        updateTreatmentSummary();
     }
 
     // 4. FAQ Page Category Filter
@@ -193,22 +244,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const name = document.getElementById('client_name')?.value || '';
             const phone = document.getElementById('client_phone')?.value || '';
-            const treatment = document.getElementById('treatment_choice')?.value || '';
+            const email = document.getElementById('client_email')?.value || '';
+            const prefDate = document.getElementById('pref_date')?.value || '';
+            const prefTime = document.getElementById('pref_time')?.value || '';
             const notes = document.getElementById('client_notes')?.value || '';
 
+            const selectedChecks = Array.from(document.querySelectorAll('.treatment-check-input:checked'));
+            if (selectedChecks.length === 0) {
+                const err = document.getElementById('treatmentErrorMsg');
+                if (err) {
+                    err.hidden = false;
+                    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            let totalPrice = 0;
+            let totalMins = 0;
+            const treatmentLines = selectedChecks.map(cb => {
+                const p = parseFloat(cb.getAttribute('data-price') || '0');
+                const m = parseInt(cb.getAttribute('data-mins') || '0', 10);
+                totalPrice += p;
+                totalMins += m;
+                return `  - ${cb.value} (£${p.toFixed(2)} · ${m} mins)`;
+            });
+
             // Construct WhatsApp direct consultation message
-            const msg = `Hello Adiva's Clinic,\n\nI would like to book a consultation:\n• Name: ${name}\n• Phone: ${phone}\n• Treatment: ${treatment}\n• Notes: ${notes || 'N/A'}`;
+            const msg = `Hello Adiva's Clinic,\n\nI would like to book the following treatments:\n${treatmentLines.join('\n')}\n• Estimated Total: £${totalPrice.toFixed(2)} (${totalMins} mins)\n• Name: ${name}\n• Phone: ${phone}${email ? `\n• Email: ${email}` : ''}${prefDate ? `\n• Preferred Date: ${prefDate}` : ''}${prefTime ? `\n• Preferred Time: ${prefTime}` : ''}\n• Notes: ${notes || 'N/A'}`;
             const waUrl = `https://wa.me/447741877254?text=${encodeURIComponent(msg)}`;
 
             // Confirmation message in UI
             const formContainer = bookingForm.parentElement;
             formContainer.innerHTML = `
-                <div style="text-align:center; padding: 40px 20px;">
+                <div style="text-align:center; padding: 36px 20px;">
                     <div style="width:60px; height:60px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:28px;">✓</div>
-                    <h3 style="font-family:'Cormorant Garamond', Georgia, serif; font-size:2rem; margin-bottom:10px;">Consultation Request Received</h3>
-                    <p style="color:#666; margin-bottom:24px;">Thank you, ${name}. We have prepared your consultation request details.</p>
-                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-luxe btn-luxe-gold btn-block" style="display:inline-block; max-width:320px;">
-                        Confirm Instantly on WhatsApp &rarr;
+                    <h3 style="font-size:1.8rem; font-weight:900; color:#300D20; margin-bottom:10px;">Booking Request Prepared</h3>
+                    <p style="color:#664255; margin-bottom:14px;">Thank you, ${name}. Selected ${selectedChecks.length} treatment(s) — Total £${totalPrice.toFixed(2)} (${totalMins} mins).</p>
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-barbie-book btn-block" style="display:inline-flex; max-width:340px;">
+                        <span>Confirm Instantly on WhatsApp</span>
+                        <span class="sparkle-icon">✦</span>
                     </a>
                 </div>
             `;
