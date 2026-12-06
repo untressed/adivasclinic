@@ -91,13 +91,13 @@ get_header(); ?>
                 <div class="policy-card-detailed">
                     <div class="p-card-header">
                         <span class="p-icon">📋</span>
-                        <h3><?php esc_html_e( '5. Comprehensive Consultations (£30)', 'adivasclinic' ); ?></h3>
+                        <h3><?php esc_html_e( '5. Comprehensive Consultations (£40)', 'adivasclinic' ); ?></h3>
                     </div>
                     <div class="p-card-body">
-                        <p><?php esc_html_e( 'A £30 comprehensive medical and facial analysis is conducted prior to every new treatment.', 'adivasclinic' ); ?></p>
+                        <p><?php esc_html_e( 'A £40 comprehensive medical and facial analysis is conducted prior to every new treatment.', 'adivasclinic' ); ?></p>
                         <ul>
                             <li><?php esc_html_e( 'We map your facial anatomy, review medical suitability, and agree on precise outcomes.', 'adivasclinic' ); ?></li>
-                            <li><?php esc_html_e( 'The £30 consultation fee is fully redeemable against treatment courses booked on the day.', 'adivasclinic' ); ?></li>
+                            <li><?php esc_html_e( 'The £40 consultation fee is fully redeemable against treatment courses booked on the day.', 'adivasclinic' ); ?></li>
                             <li><?php esc_html_e( 'We provide honest clinical guidance and will never recommend treatments unsuitable for your features.', 'adivasclinic' ); ?></li>
                         </ul>
                     </div>
@@ -124,7 +124,7 @@ get_header(); ?>
             <!-- Booking Strip -->
             <div style="text-align:center; margin-top:50px;">
                 <a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>" class="btn-barbie-book">
-                    <span><?php esc_html_e( 'BOOK A CONSULTATION (£30)', 'adivasclinic' ); ?></span>
+                    <span><?php esc_html_e( 'BOOK A CONSULTATION (£40)', 'adivasclinic' ); ?></span>
                     <span class="sparkle-icon">✦</span>
                 </a>
             </div>

@@ -85,12 +85,12 @@
                 <div class="footer-col">
                     <h3 class="footer-col-title"><?php esc_html_e( 'Services Menu', 'adivasclinic' ); ?></h3>
                     <ul class="footer-links">
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Russian Lips (From £90)', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Classic Lip Filler (From £60)', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Anti-Wrinkle (1-3 Areas From £120)', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Profhilo® Bioremodeling (£150)', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Polynucleotides & Lumi Eyes (£120)', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'HydraFacial & Microneedling (From £40)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Lip Top Up (£60.00)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Hydrafacial (£80.00)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Chin, Cheek & Jaw Line Filler (£190–£250)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Botox 2 Areas & Microneedling X3 (£240.00)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>"><?php esc_html_e( 'Under Eye Filler (£300.00)', 'adivasclinic' ); ?></a></li>
                     </ul>
                 </div>
 
@@ -103,7 +103,7 @@
                         <li><a href="<?php echo esc_url( home_url( '/about' ) ); ?>"><?php esc_html_e( 'About Practitioner Adiva', 'adivasclinic' ); ?></a></li>
                         <li><a href="<?php echo esc_url( home_url( '/faq' ) ); ?>"><?php esc_html_e( 'Frequently Asked Questions', 'adivasclinic' ); ?></a></li>
                         <li><a href="<?php echo esc_url( home_url( '/policies' ) ); ?>"><?php esc_html_e( 'Clinic Terms & Cancellation Policy', 'adivasclinic' ); ?></a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>"><?php esc_html_e( 'Book Consultation (£30)', 'adivasclinic' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>"><?php esc_html_e( 'Book Consultation (£40)', 'adivasclinic' ); ?></a></li>
                     </ul>
                 </div>
 

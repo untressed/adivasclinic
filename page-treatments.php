@@ -343,7 +343,7 @@ get_header(); ?>
                                 <li><?php esc_html_e( 'Clears congestion, unclogs enlarged pores', 'adivasclinic' ); ?></li>
                                 <li><?php esc_html_e( 'Instant event-ready radiance with zero peeling', 'adivasclinic' ); ?></li>
                             </ul>
-                            <span class="detail-time">⏱ 45 mins · Zero Downtime</span>
+                            <span class="detail-time">⏱ 45 mins · ★ 5.0 (1) · Zero Downtime</span>
                         </div>
                         <a href="<?php echo esc_url( home_url( '/book-consultation?treatment=Hydrafacial' ) ); ?>" class="btn-barbie-book btn-sm">
                             <span><?php esc_html_e( 'Book Treatment', 'adivasclinic' ); ?></span>
@@ -478,9 +478,6 @@ get_header(); ?>
         </div>
     </section>
 
-        </div>
-    </section>
-
     <!-- Bottom CTA Banner -->
     <section class="barbie-cta-banner">
         <div class="adivas-container">
@@ -489,7 +486,7 @@ get_header(); ?>
                 <span class="badge-text" style="color:#FF2B85;"><?php esc_html_e( 'BESPOKE FACIAL ANALYSIS', 'adivasclinic' ); ?></span>
             </div>
             <h2 class="cta-banner-title"><?php esc_html_e( 'Not Sure Which Treatment Is Right For You?', 'adivasclinic' ); ?></h2>
-            <p class="cta-banner-subtitle"><?php esc_html_e( 'Book a £30 consultation in Windsor, Berkshire. We will examine your features and build your custom plan.', 'adivasclinic' ); ?></p>
+            <p class="cta-banner-subtitle"><?php esc_html_e( 'Book a £40.00 consultation (15 mins) in Windsor, Berkshire. We will examine your features and build your custom plan.', 'adivasclinic' ); ?></p>
             <div class="cta-banner-buttons">
                 <a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>" class="btn-barbie-white btn-hero-lg">
                     <span><?php esc_html_e( 'BOOK A CONSULTATION', 'adivasclinic' ); ?></span>

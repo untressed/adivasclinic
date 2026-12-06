@@ -84,14 +84,14 @@ get_header(); ?>
                     </div>
                 </div>
 
-                <!-- Package 3: Glass Skin -->
+                <!-- Package 3: Microneedling X3 -->
                 <div class="package-card">
                     <div>
                         <span class="package-badge"><?php esc_html_e( 'EVENT READY', 'adivasclinic' ); ?></span>
-                        <h3 class="package-name"><?php esc_html_e( 'Bridal & Event Glass Skin Series', 'adivasclinic' ); ?></h3>
+                        <h3 class="package-name"><?php esc_html_e( 'Microneedling X3 Package', 'adivasclinic' ); ?></h3>
                         <div class="package-price-wrap">
-                            <span class="package-price-tag"><?php esc_html_e( '3-Session Transformation', 'adivasclinic' ); ?></span>
-                            <span class="package-savings"><?php esc_html_e( 'HydraFacial + Microneedling combo', 'adivasclinic' ); ?></span>
+                            <span class="package-price-tag"><?php esc_html_e( '£240.00 · 3 Sessions', 'adivasclinic' ); ?></span>
+                            <span class="package-savings"><?php esc_html_e( '45 mins per clinical session', 'adivasclinic' ); ?></span>
                         </div>
                         <p class="package-desc"><?php esc_html_e( 'Staged clinical skin transformation over 8 weeks to clear pores, smooth texture, and unlock radiant glass skin for your big event.', 'adivasclinic' ); ?></p>
                         <ul class="package-list">

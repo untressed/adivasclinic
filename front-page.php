@@ -132,38 +132,38 @@ get_header(); ?>
             <div class="services-strip-grid">
                 <a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>" class="strip-card">
                     <div class="strip-card-thumb">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/lips-1.jpg' ); ?>" alt="<?php esc_attr_e( 'Russian Lips & Fillers', 'adivasclinic' ); ?>" loading="lazy" />
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/lips-1.jpg' ); ?>" alt="<?php esc_attr_e( 'Lip Top Up & Facial Fillers', 'adivasclinic' ); ?>" loading="lazy" />
                     </div>
-                    <h3><?php esc_html_e( 'Russian Lips & Fillers', 'adivasclinic' ); ?></h3>
-                    <p><?php esc_html_e( 'Crisp vertical lift, flat side profile, defined cupid’s bow, and filler dissolving.', 'adivasclinic' ); ?></p>
-                    <span class="strip-card-link"><?php esc_html_e( 'From £60', 'adivasclinic' ); ?> &rarr;</span>
+                    <h3><?php esc_html_e( 'Lip Top Up & Fillers', 'adivasclinic' ); ?></h3>
+                    <p><?php esc_html_e( 'Lip top ups, cheek, jawline, chin sculpting, non-surgical rhinoplasty, and under-eye filler.', 'adivasclinic' ); ?></p>
+                    <span class="strip-card-link"><?php esc_html_e( 'From £60.00', 'adivasclinic' ); ?> &rarr;</span>
                 </a>
 
                 <a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>" class="strip-card">
                     <div class="strip-card-thumb">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/anti-wrinkle.jpg' ); ?>" alt="<?php esc_attr_e( 'Anti-Wrinkle (Botox)', 'adivasclinic' ); ?>" loading="lazy" />
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/anti-wrinkle.jpg' ); ?>" alt="<?php esc_attr_e( 'Botox 2 Areas', 'adivasclinic' ); ?>" loading="lazy" />
                     </div>
-                    <h3><?php esc_html_e( 'Anti-Wrinkle (Botox)', 'adivasclinic' ); ?></h3>
-                    <p><?php esc_html_e( 'Smoothing forehead, frown, and crow’s feet expression lines naturally.', 'adivasclinic' ); ?></p>
-                    <span class="strip-card-link"><?php esc_html_e( 'From £120', 'adivasclinic' ); ?> &rarr;</span>
+                    <h3><?php esc_html_e( 'Botox 2 Areas', 'adivasclinic' ); ?></h3>
+                    <p><?php esc_html_e( 'Targeted dual-area smoothing of forehead and frown lines with natural expression.', 'adivasclinic' ); ?></p>
+                    <span class="strip-card-link"><?php esc_html_e( '£240.00', 'adivasclinic' ); ?> &rarr;</span>
                 </a>
 
                 <a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>" class="strip-card">
                     <div class="strip-card-thumb">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/skin-booster.jpg' ); ?>" alt="<?php esc_attr_e( 'Profhilo® & Boosters', 'adivasclinic' ); ?>" loading="lazy" />
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/skin-booster.jpg' ); ?>" alt="<?php esc_attr_e( 'Microneedling X3 Package', 'adivasclinic' ); ?>" loading="lazy" />
                     </div>
-                    <h3><?php esc_html_e( 'Profhilo® & Boosters', 'adivasclinic' ); ?></h3>
-                    <p><?php esc_html_e( 'Cellular bioremodeling, collagen induction, and deep hyaluronic hydration.', 'adivasclinic' ); ?></p>
-                    <span class="strip-card-link"><?php esc_html_e( 'From £150', 'adivasclinic' ); ?> &rarr;</span>
+                    <h3><?php esc_html_e( 'Microneedling X3 Package', 'adivasclinic' ); ?></h3>
+                    <p><?php esc_html_e( '3-session collagen induction course for acne scars, pores, and smooth texture.', 'adivasclinic' ); ?></p>
+                    <span class="strip-card-link"><?php esc_html_e( '£240.00', 'adivasclinic' ); ?> &rarr;</span>
                 </a>
 
                 <a href="<?php echo esc_url( home_url( '/treatments' ) ); ?>" class="strip-card">
                     <div class="strip-card-thumb">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/facial-skin.jpg' ); ?>" alt="<?php esc_attr_e( 'Lumi Eyes & Facials', 'adivasclinic' ); ?>" loading="lazy" />
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/clinic/facial-skin.jpg' ); ?>" alt="<?php esc_attr_e( 'Hydrafacial & Consultation', 'adivasclinic' ); ?>" loading="lazy" />
                     </div>
-                    <h3><?php esc_html_e( 'Lumi Eyes & Facials', 'adivasclinic' ); ?></h3>
-                    <p><?php esc_html_e( 'Dark circle repair, vortex HydraFacials, and clinical collagen microneedling.', 'adivasclinic' ); ?></p>
-                    <span class="strip-card-link"><?php esc_html_e( 'From £40', 'adivasclinic' ); ?> &rarr;</span>
+                    <h3><?php esc_html_e( 'Hydrafacial & Consultation', 'adivasclinic' ); ?></h3>
+                    <p><?php esc_html_e( '5-star rated deep-pore Hydrafacial (£80) and 1-on-1 facial aesthetic consultation (£40).', 'adivasclinic' ); ?></p>
+                    <span class="strip-card-link"><?php esc_html_e( 'From £40.00', 'adivasclinic' ); ?> &rarr;</span>
                 </a>
             </div>
 
@@ -308,7 +308,7 @@ get_header(); ?>
                 <span class="badge-text" style="color:#FF2B85;"><?php esc_html_e( 'JOIN THE ADIVA EXPERIENCE', 'adivasclinic' ); ?></span>
             </div>
             <h2 class="cta-banner-title"><?php esc_html_e( 'Ready To Enhance Your Natural Beauty?', 'adivasclinic' ); ?></h2>
-            <p class="cta-banner-subtitle"><?php esc_html_e( 'Book your £30 consultation today. Slots fill quickly — early reservation recommended.', 'adivasclinic' ); ?></p>
+            <p class="cta-banner-subtitle"><?php esc_html_e( 'Book your £40 consultation today. Slots fill quickly — early reservation recommended.', 'adivasclinic' ); ?></p>
             <div class="cta-banner-buttons">
                 <a href="<?php echo esc_url( home_url( '/book-consultation' ) ); ?>" class="btn-barbie-white btn-hero-lg">
                     <span><?php esc_html_e( 'BOOK CONSULTATION NOW', 'adivasclinic' ); ?></span>

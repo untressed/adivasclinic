@@ -54,7 +54,7 @@ get_header(); ?>
                         <div class="about-num-item">
                             <span class="a-num">03</span>
                             <div class="a-num-text">
-                                <strong><?php esc_html_e( 'Comprehensive Consultations (£30)', 'adivasclinic' ); ?></strong>
+                                <strong><?php esc_html_e( 'Comprehensive Consultations (£40)', 'adivasclinic' ); ?></strong>
                                 <p><?php esc_html_e( 'Your facial structure, goals, and safety come before any needle.', 'adivasclinic' ); ?></p>
                             </div>
                         </div>

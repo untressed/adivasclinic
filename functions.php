@@ -180,7 +180,7 @@ function adivas_auto_create_pages() {
             'title'    => 'Frequently Asked Questions',
             'slug'     => 'faq',
             'template' => 'page-faq.php',
-            'content'  => 'Everything you need to know about our treatments, booking deposits, £30 consultation fee, and recovery.',
+            'content'  => 'Everything you need to know about our treatments, booking deposits, £40 consultation fee, and recovery.',
         ),
         'contact' => array(
             'title'    => 'Book Consultation',

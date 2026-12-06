@@ -128,11 +128,11 @@ get_header(); ?>
 
                 <div class="faq-item" data-category="policies">
                     <button class="faq-question" aria-expanded="false">
-                        <span><?php esc_html_e( 'What does the initial £30 consultation include?', 'adivasclinic' ); ?></span>
+                        <span><?php esc_html_e( 'What does the initial £40 consultation include?', 'adivasclinic' ); ?></span>
                         <span class="faq-chevron">+</span>
                     </button>
                     <div class="faq-answer"><div class="faq-answer-inner">
-                        <p><?php esc_html_e( "Your £30 consultation includes a comprehensive facial symmetry analysis, medical review, honest treatment advice, and a bespoke roadmap. The £30 fee is fully redeemable against treatment courses booked on the same day.", 'adivasclinic' ); ?></p>
+                        <p><?php esc_html_e( "Your £40 consultation includes a comprehensive facial symmetry analysis, medical review, honest treatment advice, and a bespoke roadmap. The £40 fee is fully redeemable against treatment courses booked on the same day.", 'adivasclinic' ); ?></p>
                     </div></div>
                 </div>
 

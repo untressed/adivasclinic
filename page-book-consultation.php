@@ -16,7 +16,7 @@ get_header(); ?>
                 <span class="badge-text"><?php esc_html_e( 'START YOUR JOURNEY · WINDSOR, BERKSHIRE', 'adivasclinic' ); ?></span>
             </div>
             <h1 class="page-title"><?php esc_html_e( 'Book Your Consultation', 'adivasclinic' ); ?></h1>
-            <p class="page-lead-text"><?php esc_html_e( 'Reserve your £30 bespoke facial assessment with Level 4 practitioner Adiva. We will map your facial architecture and design your custom roadmap.', 'adivasclinic' ); ?></p>
+            <p class="page-lead-text"><?php esc_html_e( 'Reserve your £40 bespoke facial assessment with Level 4 practitioner Adiva. We will map your facial architecture and design your custom roadmap.', 'adivasclinic' ); ?></p>
             <p class="page-breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> <span>›</span> <?php esc_html_e( 'Book Consultation', 'adivasclinic' ); ?></p>
         </div>
     </header>
@@ -114,34 +114,22 @@ get_header(); ?>
                                 <select id="treatment_choice" name="treatment_choice" class="form-select" required>
                                     <option value="" disabled selected><?php esc_html_e( 'Select a treatment...', 'adivasclinic' ); ?></option>
                                     <optgroup label="<?php esc_attr_e( 'Consultation', 'adivasclinic' ); ?>">
-                                        <option value="Consultation"><?php esc_html_e( 'In-Clinic Aesthetic Consultation (£40.00)', 'adivasclinic' ); ?></option>
+                                        <option value="Consultation"><?php esc_html_e( 'Consultation (£40.00 · 15 mins)', 'adivasclinic' ); ?></option>
                                     </optgroup>
                                     <optgroup label="<?php esc_attr_e( 'Facial Contouring Fillers', 'adivasclinic' ); ?>">
-                                        <option value="Cheek Filler"><?php esc_html_e( 'Cheek Filler (£250.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Jaw Line Filler"><?php esc_html_e( 'Jaw Line Filler (£250.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Chin Filler"><?php esc_html_e( 'Chin Filler (£190.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Non Surgical Rhinoplasty"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Under Eye Filler"><?php esc_html_e( 'Under Eye Filler (£300.00)', 'adivasclinic' ); ?></option>
+                                        <option value="Under Eye Filler"><?php esc_html_e( 'Under Eye Filler (£300.00 · 30 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Cheek Filler"><?php esc_html_e( 'Cheek Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Jaw Line Filler"><?php esc_html_e( 'Jaw Line Filler (£250.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Chin Filler"><?php esc_html_e( 'Chin Filler (£190.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Non Surgical Rhinoplasty"><?php esc_html_e( 'Non Surgical Rhinoplasty (£180.00 · 45 mins)', 'adivasclinic' ); ?></option>
                                     </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Lip Sculpting & Fillers', 'adivasclinic' ); ?>">
-                                        <option value="Lip Top Up"><?php esc_html_e( 'Lip Top Up (£60.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Russian Lips"><?php esc_html_e( 'Russian Lips Enhancement (From £90.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Classic Lip Filler"><?php esc_html_e( 'Classic Lip Filler 0.5ml / 1.0ml (From £60.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Filler Dissolving"><?php esc_html_e( 'Lip Filler Dissolving Protocol (From £90.00)', 'adivasclinic' ); ?></option>
+                                    <optgroup label="<?php esc_attr_e( 'Lip & Anti-Wrinkle', 'adivasclinic' ); ?>">
+                                        <option value="Lip Top Up"><?php esc_html_e( 'Lip Top Up (£60.00 · 15 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Botox 2 Areas"><?php esc_html_e( 'Botox 2 Areas (£240.00 · 15 mins)', 'adivasclinic' ); ?></option>
                                     </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Anti-Wrinkle (Botox)', 'adivasclinic' ); ?>">
-                                        <option value="Botox 2 Areas"><?php esc_html_e( 'Botox 2 Areas (£240.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Botox 1 Area"><?php esc_html_e( 'Botox 1 Area (From £120.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Botox 3 Areas"><?php esc_html_e( 'Botox 3 Areas (From £200.00)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Clinical Facials & Packages', 'adivasclinic' ); ?>">
-                                        <option value="Hydrafacial"><?php esc_html_e( 'Hydrafacial (£80.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Microneedling X3 Package"><?php esc_html_e( 'Microneedling X3 Package (£240.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Microneedling Single"><?php esc_html_e( 'Clinical Collagen Microneedling Single (£80.00)', 'adivasclinic' ); ?></option>
-                                    </optgroup>
-                                    <optgroup label="<?php esc_attr_e( 'Skin Boosters & Bioremodeling', 'adivasclinic' ); ?>">
-                                        <option value="Profhilo"><?php esc_html_e( 'Profhilo® Bioremodeling (From £150.00)', 'adivasclinic' ); ?></option>
-                                        <option value="Lumi Eyes"><?php esc_html_e( 'Polynucleotides & Lumi Eyes (From £120.00)', 'adivasclinic' ); ?></option>
+                                    <optgroup label="<?php esc_attr_e( 'Facials & Packages', 'adivasclinic' ); ?>">
+                                        <option value="Hydrafacial"><?php esc_html_e( 'Hydrafacial (£80.00 · 45 mins)', 'adivasclinic' ); ?></option>
+                                        <option value="Microneedling X3 Package"><?php esc_html_e( 'Microneedling X3 Package (£240.00 · 45 mins)', 'adivasclinic' ); ?></option>
                                     </optgroup>
                                 </select>
                             </div>
