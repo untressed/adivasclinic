@@ -135,19 +135,57 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Multi-Treatment Selector & Live Summary (Book Consultation Page)
-    const treatmentChecks = document.querySelectorAll('.treatment-check-input');
+    // Multi-Treatment Dropdown + Add More (removes selected options from dropdown)
+    const treatmentSelect = document.getElementById('treatment_choice');
+    const addMoreBtn = document.getElementById('addMoreTreatmentBtn');
     const summaryBox = document.getElementById('selectedTreatmentsSummary');
     const tagsContainer = document.getElementById('selectedTreatmentTags');
     const countLabel = document.getElementById('selectedTreatmentCount');
     const totalLabel = document.getElementById('selectedTreatmentTotal');
     const errorMsg = document.getElementById('treatmentErrorMsg');
 
-    function updateTreatmentSummary() {
-        if (!summaryBox || !tagsContainer) return;
-        const checked = Array.from(treatmentChecks).filter(cb => cb.checked);
+    const selectedTreatments = [];
+    const allTreatmentOptions = treatmentSelect
+        ? Array.from(treatmentSelect.options).slice(1).map(opt => ({
+              value: opt.value,
+              text: opt.text,
+              price: parseFloat(opt.getAttribute('data-price') || '0'),
+              mins: parseInt(opt.getAttribute('data-mins') || '0', 10),
+          }))
+        : [];
 
-        if (checked.length === 0) {
+    function rebuildDropdownOptions() {
+        if (!treatmentSelect) return;
+        const selectedNames = new Set(selectedTreatments.map(t => t.value));
+        const remaining = allTreatmentOptions.filter(o => !selectedNames.has(o.value));
+
+        treatmentSelect.innerHTML = '';
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.selected = true;
+        placeholder.textContent = remaining.length === 0
+            ? 'All treatments added'
+            : (selectedTreatments.length > 0 ? 'Select another treatment...' : 'Select a treatment...');
+        treatmentSelect.appendChild(placeholder);
+
+        remaining.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.value;
+            opt.textContent = item.text;
+            opt.setAttribute('data-price', item.price);
+            opt.setAttribute('data-mins', item.mins);
+            treatmentSelect.appendChild(opt);
+        });
+
+        treatmentSelect.disabled = remaining.length === 0;
+        if (addMoreBtn) {
+            addMoreBtn.disabled = remaining.length === 0;
+        }
+    }
+
+    function renderSelectedSummary() {
+        if (!summaryBox || !tagsContainer) return;
+        if (selectedTreatments.length === 0) {
             summaryBox.hidden = true;
             tagsContainer.innerHTML = '';
             return;
@@ -155,49 +193,65 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (errorMsg) errorMsg.hidden = true;
         summaryBox.hidden = false;
+        tagsContainer.innerHTML = '';
 
         let totalPrice = 0;
         let totalMins = 0;
-        tagsContainer.innerHTML = '';
 
-        checked.forEach(cb => {
-            const price = parseFloat(cb.getAttribute('data-price') || '0');
-            const mins = parseInt(cb.getAttribute('data-mins') || '0', 10);
-            totalPrice += price;
-            totalMins += mins;
+        selectedTreatments.forEach((item, index) => {
+            totalPrice += item.price;
+            totalMins += item.mins;
 
             const tag = document.createElement('button');
             tag.type = 'button';
             tag.className = 'selected-treatment-tag';
-            tag.innerHTML = `<span>${cb.value} (£${price.toFixed(2)})</span><span class="tag-remove" aria-label="Remove">×</span>`;
+            tag.innerHTML = `<span>${item.value} (£${item.price.toFixed(2)})</span><span class="tag-remove" aria-label="Remove">×</span>`;
             tag.addEventListener('click', function () {
-                cb.checked = false;
-                updateTreatmentSummary();
+                selectedTreatments.splice(index, 1);
+                rebuildDropdownOptions();
+                renderSelectedSummary();
             });
             tagsContainer.appendChild(tag);
         });
 
-        countLabel.textContent = checked.length === 1 ? '1 treatment selected' : `${checked.length} treatments selected`;
+        countLabel.textContent = selectedTreatments.length === 1
+            ? '1 treatment selected'
+            : `${selectedTreatments.length} treatments selected`;
         totalLabel.textContent = `Total: £${totalPrice.toFixed(2)} · ${totalMins} mins`;
     }
 
-    if (treatmentChecks.length > 0) {
-        treatmentChecks.forEach(cb => {
-            cb.addEventListener('change', updateTreatmentSummary);
+    function addTreatmentByValue(val) {
+        if (!val) return false;
+        if (selectedTreatments.some(t => t.value === val)) return false;
+        const found = allTreatmentOptions.find(o => o.value === val);
+        if (!found) return false;
+        selectedTreatments.push(found);
+        rebuildDropdownOptions();
+        renderSelectedSummary();
+        return true;
+    }
+
+    if (addMoreBtn && treatmentSelect) {
+        addMoreBtn.addEventListener('click', function () {
+            if (!treatmentSelect.value) {
+                treatmentSelect.focus();
+                return;
+            }
+            addTreatmentByValue(treatmentSelect.value);
         });
     }
 
     // Preselect treatment from URL query param if present
     const urlParams = new URLSearchParams(window.location.search);
     const treatmentParam = urlParams.get('treatment');
-    if (treatmentParam && treatmentChecks.length > 0) {
+    if (treatmentParam && treatmentSelect) {
         const needle = treatmentParam.toLowerCase();
-        treatmentChecks.forEach(cb => {
-            if (cb.value.toLowerCase() === needle || cb.value.toLowerCase().includes(needle)) {
-                cb.checked = true;
-            }
-        });
-        updateTreatmentSummary();
+        const match = allTreatmentOptions.find(o =>
+            o.value.toLowerCase() === needle || o.value.toLowerCase().includes(needle)
+        );
+        if (match) {
+            addTreatmentByValue(match.value);
+        }
     }
 
     // 4. FAQ Page Category Filter
@@ -249,24 +303,25 @@ document.addEventListener('DOMContentLoaded', function () {
             const prefTime = document.getElementById('pref_time')?.value || '';
             const notes = document.getElementById('client_notes')?.value || '';
 
-            const selectedChecks = Array.from(document.querySelectorAll('.treatment-check-input:checked'));
-            if (selectedChecks.length === 0) {
-                const err = document.getElementById('treatmentErrorMsg');
-                if (err) {
-                    err.hidden = false;
-                    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // If user picked one in dropdown without clicking Add More yet, include it automatically
+            if (treatmentSelect && treatmentSelect.value) {
+                addTreatmentByValue(treatmentSelect.value);
+            }
+
+            if (selectedTreatments.length === 0) {
+                if (errorMsg) {
+                    errorMsg.hidden = false;
+                    errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
                 return;
             }
 
             let totalPrice = 0;
             let totalMins = 0;
-            const treatmentLines = selectedChecks.map(cb => {
-                const p = parseFloat(cb.getAttribute('data-price') || '0');
-                const m = parseInt(cb.getAttribute('data-mins') || '0', 10);
-                totalPrice += p;
-                totalMins += m;
-                return `  - ${cb.value} (£${p.toFixed(2)} · ${m} mins)`;
+            const treatmentLines = selectedTreatments.map(item => {
+                totalPrice += item.price;
+                totalMins += item.mins;
+                return `  - ${item.value} (£${item.price.toFixed(2)} · ${item.mins} mins)`;
             });
 
             // Construct WhatsApp direct consultation message
@@ -279,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <div style="text-align:center; padding: 36px 20px;">
                     <div style="width:60px; height:60px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:28px;">✓</div>
                     <h3 style="font-size:1.8rem; font-weight:900; color:#300D20; margin-bottom:10px;">Booking Request Prepared</h3>
-                    <p style="color:#664255; margin-bottom:14px;">Thank you, ${name}. Selected ${selectedChecks.length} treatment(s) — Total £${totalPrice.toFixed(2)} (${totalMins} mins).</p>
+                    <p style="color:#664255; margin-bottom:14px;">Thank you, ${name}. Selected ${selectedTreatments.length} treatment(s) — Total £${totalPrice.toFixed(2)} (${totalMins} mins).</p>
                     <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-barbie-book btn-block" style="display:inline-flex; max-width:340px;">
                         <span>Confirm Instantly on WhatsApp</span>
                         <span class="sparkle-icon">✦</span>
