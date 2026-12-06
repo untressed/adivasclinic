@@ -1442,9 +1442,102 @@ button, input, select, textarea { font-family: inherit; }
     gap: 10px;
     align-items: stretch;
 }
-.treatment-dropdown-row .form-select {
+.custom-treatment-select {
+    position: relative;
     flex: 1;
     min-width: 0;
+}
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+.custom-select-trigger span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.custom-select-arrow {
+    color: var(--barbie-pink);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+.custom-select-trigger[aria-expanded="true"] .custom-select-arrow {
+    transform: rotate(180deg);
+}
+.custom-select-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 230px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #FFFFFF;
+    border: 2px solid var(--barbie-pink);
+    border-radius: 16px;
+    box-shadow: 0 14px 36px rgba(255, 43, 133, 0.2);
+    z-index: 60;
+    padding: 8px;
+}
+.custom-select-menu::-webkit-scrollbar {
+    width: 7px;
+}
+.custom-select-menu::-webkit-scrollbar-track {
+    background: #FFF0F6;
+    border-radius: 999px;
+}
+.custom-select-menu::-webkit-scrollbar-thumb {
+    background: #FF85B8;
+    border-radius: 999px;
+}
+.custom-select-menu::-webkit-scrollbar-thumb:hover {
+    background: var(--barbie-pink);
+}
+.custom-optgroup-label {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--barbie-pink);
+    padding: 8px 10px 4px;
+}
+.custom-option-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    color: var(--plum-dark);
+    transition: background 0.15s ease;
+}
+.custom-option-btn:hover,
+.custom-option-btn.active {
+    background: #FFF0F6;
+}
+.custom-option-name {
+    font-weight: 700;
+    color: var(--plum-dark);
+}
+.custom-option-meta {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--barbie-pink);
+    white-space: nowrap;
 }
 .btn-add-treatment {
     display: inline-flex;

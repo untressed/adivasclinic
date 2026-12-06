@@ -112,7 +112,14 @@ get_header(); ?>
                             <div class="form-group">
                                 <label for="treatment_choice"><?php esc_html_e( 'Select Treatments *', 'adivasclinic' ); ?></label>
                                 <div class="treatment-dropdown-row">
-                                    <select id="treatment_choice" name="treatment_choice" class="form-select">
+                                    <div class="custom-treatment-select" id="customTreatmentSelect">
+                                        <button type="button" class="form-select custom-select-trigger" id="customSelectTrigger" aria-expanded="false" aria-haspopup="listbox">
+                                            <span id="customSelectLabel"><?php esc_html_e( 'Select a treatment...', 'adivasclinic' ); ?></span>
+                                            <span class="custom-select-arrow" aria-hidden="true">▾</span>
+                                        </button>
+                                        <div class="custom-select-menu" id="customSelectMenu" role="listbox" hidden></div>
+                                    </div>
+                                    <select id="treatment_choice" name="treatment_choice" class="form-select" hidden aria-hidden="true">
                                         <option value="" selected><?php esc_html_e( 'Select a treatment...', 'adivasclinic' ); ?></option>
                                         <optgroup label="<?php esc_attr_e( 'Consultation', 'adivasclinic' ); ?>">
                                             <option value="Consultation" data-price="40" data-mins="15"><?php esc_html_e( 'Consultation (£40.00 · 15 mins)', 'adivasclinic' ); ?></option>

@@ -135,8 +135,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Multi-Treatment Dropdown + Add More (removes selected options from dropdown)
+    // Multi-Treatment Scrollable Dropdown + Add More (removes selected options from dropdown)
     const treatmentSelect = document.getElementById('treatment_choice');
+    const customSelectWrap = document.getElementById('customTreatmentSelect');
+    const customTrigger = document.getElementById('customSelectTrigger');
+    const customLabel = document.getElementById('customSelectLabel');
+    const customMenu = document.getElementById('customSelectMenu');
     const addMoreBtn = document.getElementById('addMoreTreatmentBtn');
     const summaryBox = document.getElementById('selectedTreatmentsSummary');
     const tagsContainer = document.getElementById('selectedTreatmentTags');
@@ -157,19 +161,35 @@ document.addEventListener('DOMContentLoaded', function () {
               }))
         : [];
 
+    function closeCustomMenu() {
+        if (customMenu && customTrigger) {
+            customMenu.hidden = true;
+            customTrigger.setAttribute('aria-expanded', 'false');
+        }
+    }
+
     function rebuildDropdownOptions() {
         if (!treatmentSelect) return;
         const selectedNames = new Set(selectedTreatments.map(t => t.value));
         const remaining = allTreatmentOptions.filter(o => !selectedNames.has(o.value));
 
+        const defaultPlaceholder = remaining.length === 0
+            ? 'All treatments added'
+            : (selectedTreatments.length > 0 ? 'Select another treatment...' : 'Select a treatment...');
+
         treatmentSelect.innerHTML = '';
         const placeholder = document.createElement('option');
         placeholder.value = '';
         placeholder.selected = true;
-        placeholder.textContent = remaining.length === 0
-            ? 'All treatments added'
-            : (selectedTreatments.length > 0 ? 'Select another treatment...' : 'Select a treatment...');
+        placeholder.textContent = defaultPlaceholder;
         treatmentSelect.appendChild(placeholder);
+
+        if (customLabel) {
+            customLabel.textContent = defaultPlaceholder;
+        }
+        if (customMenu) {
+            customMenu.innerHTML = '';
+        }
 
         const groups = {};
         remaining.forEach(item => {
@@ -185,6 +205,13 @@ document.addEventListener('DOMContentLoaded', function () {
             if (cat) {
                 container.label = cat;
             }
+            if (customMenu && cat) {
+                const catHeader = document.createElement('div');
+                catHeader.className = 'custom-optgroup-label';
+                catHeader.textContent = cat;
+                customMenu.appendChild(catHeader);
+            }
+
             groups[cat].forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.value;
@@ -192,6 +219,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 opt.setAttribute('data-price', item.price);
                 opt.setAttribute('data-mins', item.mins);
                 container.appendChild(opt);
+
+                if (customMenu) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'custom-option-btn';
+                    btn.setAttribute('role', 'option');
+                    btn.innerHTML = `<span class="custom-option-name">${item.value}</span><span class="custom-option-meta">£${item.price.toFixed(2)} · ${item.mins} mins</span>`;
+                    btn.addEventListener('click', function () {
+                        treatmentSelect.value = item.value;
+                        if (customLabel) {
+                            customLabel.textContent = item.text;
+                        }
+                        customMenu.querySelectorAll('.custom-option-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        closeCustomMenu();
+                    });
+                    customMenu.appendChild(btn);
+                }
             });
             if (cat) {
                 treatmentSelect.appendChild(container);
@@ -199,9 +244,29 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         treatmentSelect.disabled = remaining.length === 0;
+        if (customTrigger) {
+            customTrigger.disabled = remaining.length === 0;
+        }
         if (addMoreBtn) {
             addMoreBtn.disabled = remaining.length === 0;
         }
+        closeCustomMenu();
+    }
+
+    if (customTrigger && customMenu) {
+        rebuildDropdownOptions();
+        customTrigger.addEventListener('click', function () {
+            if (customTrigger.disabled) return;
+            const willOpen = customMenu.hidden;
+            customMenu.hidden = !willOpen;
+            customTrigger.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        document.addEventListener('click', function (e) {
+            if (customSelectWrap && !customSelectWrap.contains(e.target)) {
+                closeCustomMenu();
+            }
+        });
     }
 
     function renderSelectedSummary() {
